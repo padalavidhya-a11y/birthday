@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #1b4f8a;
+    --blue-mid: #2563a8;
+    --blue-bright: #3b82d4;
+    --blue-light: #60a5e8;
+    --blue-pale: #dbeafe;
+    --white: #ffffff;
+    --white-soft: #f0f7ff;
+    --gold: #fbbf24;
+    --glow: rgba(59,130,212,0.5);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Quicksand’, sans-serif;
+background: linear-gradient(160deg, #1b4f8a 0%, #2563a8 60%, #1b4f8a 100%);
+background-attachment: fixed;
+color: #ffffff;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* ========== LOCK SCREEN ========== */
+#lockScreen {
+position: fixed;
+inset: 0;
+z-index: 99999;
+background: linear-gradient(160deg, #1b4f8a 0%, #2563a8 60%, #1b4f8a 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 30px;
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#lockScreen.unlock-anim {
+opacity: 0;
+transform: scale(1.08);
+pointer-events: none;
+}
+
+.lock-icon-wrap {
+position: relative;
+margin-bottom: 36px;
+}
+.lock-ring {
+width: 110px; height: 110px;
+border-radius: 50%;
+border: 2px solid rgba(77,159,255,0.3);
+display: flex; align-items: center; justify-content: center;
+position: relative;
+animation: lock-ring-pulse 2.5s ease-in-out infinite;
+}
+.lock-ring::before {
+content: ‘’;
+position: absolute;
+inset: -8px;
+border-radius: 50%;
+border: 1px solid rgba(77,159,255,0.15);
+animation: lock-ring-pulse 2.5s ease-in-out infinite 0.4s;
+}
+.lock-ring::after {
+content: ‘’;
+position: absolute;
+inset: -18px;
+border-radius: 50%;
+border: 1px solid rgba(77,159,255,0.07);
+animation: lock-ring-pulse 2.5s ease-in-out infinite 0.8s;
+}
+@keyframes lock-ring-pulse {
+0%, 100% { box-shadow: 0 0 0 0 rgba(30,111,255,0); }
+50% { box-shadow: 0 0 30px 6px rgba(30,111,255,0.15); }
+}
+.lock-emoji {
+font-size: 3.2rem;
+animation: lock-bob 3s ease-in-out infinite;
+}
+@keyframes lock-bob {
+0%, 100% { transform: translateY(0) rotate(-5deg); }
+50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.lock-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.6rem, 4vw, 2.8rem);
+color: #ffffff;
+text-align: center;
+margin-bottom: 8px;
+text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.lock-sub {
+font-family: ‘Dancing Script’, cursive;
+font-size: 1.1rem;
+color: rgba(255,255,255,0.85);
+text-align: center;
+margin-bottom: 40px;
+}
+
+/* PIN dots */
+.pin-dots {
+display: flex;
+gap: 16px;
+margin-bottom: 32px;
+}
+.pin-dot {
+width: 16px; height: 16px;
+border-radius: 50%;
+border: 2px solid rgba(255,255,255,0.6);
+background: transparent;
+transition: all 0.25s;
+position: relative;
+}
+.pin-dot.filled {
+background: var(–blue-bright);
+border-color: var(–blue-bright);
+box-shadow: 0 0 12px rgba(30,111,255,0.7);
+animation: dot-pop 0.2s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes dot-pop {
+0% { transform: scale(0.5); }
+100% { transform: scale(1); }
+}
+.pin-dot.error {
+background: #ff5555;
+border-color: #ff5555;
+box-shadow: 0 0 12px rgba(255,85,85,0.7);
+animation: dot-shake 0.4s ease;
+}
+@keyframes dot-shake {
+0%,100% { transform: translateX(0); }
+20% { transform: translateX(-6px); }
+40% { transform: translateX(6px); }
+60% { transform: translateX(-4px); }
+80% { transform: translateX(4px); }
+}
+
+/* Keypad */
+.keypad {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+max-width: 280px;
+width: 100%;
+margin-bottom: 20px;
+}
+.key {
+aspect-ratio: 1;
+border-radius: 50%;
+background: rgba(255,255,255,0.18);
+border: 1.5px solid rgba(255,255,255,0.45);
+color: #ffffff;
+font-family: ‘Quicksand’, sans-serif;
+font-size: 1.4rem;
+font-weight: 700;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+flex-direction: column;
+transition: all 0.2s;
+position: relative;
+overflow: hidden;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.key sub {
+font-size: 0.45rem;
+letter-spacing: 1.5px;
+color: rgba(255,255,255,0.7);
+text-transform: uppercase;
+margin-top: 2px;
+}
+.key::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+border-radius: 50%;
+background: radial-gradient(circle at center, rgba(30,111,255,0.35), transparent);
+opacity: 0;
+transition: opacity 0.2s;
+}
+.key:hover::after { opacity: 1; }
+.key:hover {
+border-color: rgba(255,255,255,0.8);
+background: rgba(255,255,255,0.28);
+transform: scale(1.07);
+box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+.key:active {
+transform: scale(0.93);
+background: rgba(255,255,255,0.35);
+}
+.key.key-empty { background: transparent; border: none; cursor: default; }
+.key.key-empty:hover { transform: none; box-shadow: none; }
+.key.key-del { font-size: 1.5rem; color: #ffffff; }
+
+.lock-hint {
+font-size: 0.78rem;
+color: rgba(255,255,255,0.55);
+text-align: center;
+letter-spacing: 1px;
+margin-top: 6px;
+}
+.lock-error-msg {
+font-size: 0.9rem;
+color: #ff7090;
+text-align: center;
+min-height: 22px;
+margin-top: 4px;
+animation: fadeIn 0.3s ease;
+}
+
+/* Unlock burst */
+.unlock-burst {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 100000;
+display: none;
+}
+.burst-ring {
+position: absolute;
+top: 50%; left: 50%;
+border-radius: 50%;
+border: 3px solid var(–blue-bright);
+transform: translate(-50%, -50%) scale(0);
+animation: burst-expand 0.8s ease forwards;
+}
+@keyframes burst-expand {
+to { transform: translate(-50%,-50%) scale(6); opacity: 0; }
+}
+
+/* Custom cursor */
+.cursor {
+width: 20px; height: 20px;
+background: radial-gradient(circle, var(–blue-bright), transparent);
+border: 2px solid var(–blue-light);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+transition: transform 0.1s ease, width 0.2s, height 0.2s;
+mix-blend-mode: screen;
+}
+.cursor-trail {
+width: 8px; height: 8px;
+background: var(–blue-pale);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9998;
+transform: translate(-50%, -50%);
+transition: transform 0.3s ease;
+opacity: 0.5;
+}
+
+/* Stars background */
+.stars {
+position: fixed; top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+.star {
+position: absolute;
+background: white;
+border-radius: 50%;
+animation: twinkle var(–dur, 3s) ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+0% { opacity: 0.1; transform: scale(1); }
+100% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 6px white; }
+}
+
+/* Pages */
+.page {
+display: none;
+min-height: 100vh;
+position: relative;
+z-index: 1;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 40px 20px;
+animation: fadeIn 0.8s ease;
+}
+.page.active { display: flex; }
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== PAGE 1 - GREETING ========== */
+#page1 {
+text-align: center;
+background: transparent;
+}
+
+.floating-hearts {
+position: fixed; top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none; z-index: 0;
+overflow: hidden;
+}
+.heart-float {
+position: absolute;
+font-size: 1.5rem;
+animation: floatUp var(–dur, 6s) ease-in infinite;
+opacity: 0;
+}
+@keyframes floatUp {
+0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.greeting-badge {
+display: inline-block;
+background: linear-gradient(135deg, rgba(30,111,255,0.3), rgba(77,159,255,0.1));
+border: 1px solid rgba(77,159,255,0.5);
+border-radius: 50px;
+padding: 8px 24px;
+font-size: 0.8rem;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–blue-pale);
+margin-bottom: 30px;
+animation: pulse-border 2s infinite;
+}
+@keyframes pulse-border {
+0%, 100% { box-shadow: 0 0 0 0 rgba(77,159,255,0.4); }
+50% { box-shadow: 0 0 20px 4px rgba(77,159,255,0.2); }
+}
+
+.main-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(3rem, 8vw, 7rem);
+line-height: 1;
+background: linear-gradient(135deg, #ffffff 0%, #a8d4ff 40%, #1e6fff 80%, #ffd700 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+filter: drop-shadow(0 0 30px rgba(30,111,255,0.6));
+animation: shimmer 3s linear infinite;
+background-size: 200%;
+margin-bottom: 10px;
+}
+@keyframes shimmer {
+0% { background-position: 0% 50%; }
+100% { background-position: 200% 50%; }
+}
+
+.subtitle {
+font-family: ‘Dancing Script’, cursive;
+font-size: clamp(1.2rem, 3vw, 2rem);
+color: #ffffff;
+margin-bottom: 40px;
+animation: glow-text 2s ease-in-out infinite alternate;
+}
+@keyframes glow-text {
+from { text-shadow: 0 0 10px rgba(168,212,255,0.3); }
+to { text-shadow: 0 0 30px rgba(168,212,255,0.8), 0 0 60px rgba(30,111,255,0.4); }
+}
+
+.message-card {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(77,159,255,0.3);
+border-radius: 24px;
+padding: 40px;
+max-width: 680px;
+margin: 0 auto 40px;
+backdrop-filter: blur(10px);
+position: relative;
+overflow: hidden;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+.message-card::before {
+content: ‘’;
+position: absolute;
+top: -2px; left: -2px; right: -2px; bottom: -2px;
+background: linear-gradient(135deg, rgba(30,111,255,0.4), transparent, rgba(255,215,0,0.2));
+border-radius: 24px;
+z-index: -1;
+animation: border-rotate 4s linear infinite;
+}
+@keyframes border-rotate {
+0% { opacity: 0.3; }
+50% { opacity: 1; }
+100% { opacity: 0.3; }
+}
+.message-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 20px 60px rgba(30,111,255,0.3);
+}
+.message-card p {
+font-size: 1.05rem;
+line-height: 2;
+color: #ffffff;
+font-weight: 400;
+}
+.message-card p span.highlight {
+color: #fbbf24;
+font-weight: 700;
+}
+
+/* Decorative divider */
+.divider {
+display: flex;
+align-items: center;
+gap: 16px;
+margin: 30px auto;
+max-width: 300px;
+}
+.divider::before, .divider::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(to right, transparent, var(–blue-light));
+}
+.divider::after { background: linear-gradient(to left, transparent, var(–blue-light)); }
+.divider span { color: var(–gold); font-size: 1.2rem; }
+
+/* Name input section */
+.name-section {
+max-width: 480px;
+margin: 0 auto;
+text-align: center;
+}
+.name-section label {
+display: block;
+font-family: ‘Playfair Display’, serif;
+font-size: 1.4rem;
+color: #ffffff;
+margin-bottom: 16px;
+}
+.name-input-wrapper {
+position: relative;
+margin-bottom: 24px;
+}
+.name-input {
+width: 100%;
+padding: 16px 24px;
+background: rgba(255,255,255,0.05);
+border: 2px solid rgba(77,159,255,0.4);
+border-radius: 50px;
+color: white;
+font-size: 1.1rem;
+font-family: ‘Quicksand’, sans-serif;
+text-align: center;
+outline: none;
+transition: all 0.3s;
+}
+.name-input:focus {
+border-color: var(–blue-bright);
+background: rgba(30,111,255,0.1);
+box-shadow: 0 0 30px rgba(30,111,255,0.3), inset 0 0 20px rgba(30,111,255,0.05);
+}
+.name-input::placeholder { color: rgba(168,212,255,0.5); }
+
+.btn {
+display: inline-block;
+padding: 16px 48px;
+background: linear-gradient(135deg, var(–blue-bright), var(–blue-light));
+color: rgb(16, 2, 2);
+border: none;
+border-radius: 50px;
+font-size: 1rem;
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 600;
+letter-spacing: 1px;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+transition: all 0.3s;
+text-transform: uppercase;
+}
+.btn::before {
+content: ‘’;
+position: absolute;
+top: 0; left: -100%;
+width: 100%; height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+transition: left 0.5s;
+}
+.btn:hover::before { left: 100%; }
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 40px rgba(30,111,255,0.5), 0 0 60px rgba(30,111,255,0.2);
+}
+.btn:active { transform: translateY(-1px); }
+
+.error-msg {
+color: #ff6b8a;
+font-size: 0.9rem;
+margin-top: 10px;
+min-height: 20px;
+animation: shake 0.3s ease;
+}
+@keyframes shake {
+0%, 100% { transform: translateX(0); }
+25% { transform: translateX(-8px); }
+75% { transform: translateX(8px); }
+}
+
+/* ========== PAGE 2 - QUIZ ========== */
+#page2 {
+background: transparent;
+min-height: 100vh;
+padding: 60px 20px;
+}
+
+.quiz-header {
+text-align: center;
+margin-bottom: 50px;
+}
+.quiz-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 5vw, 4rem);
+background: linear-gradient(135deg, #ffffff, #a8d4ff, #1e6fff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 10px;
+}
+.quiz-subtitle {
+font-family: ‘Dancing Script’, cursive;
+font-size: 1.3rem;
+color: #ffffff;
+}
+
+.quiz-progress {
+max-width: 700px;
+margin: 0 auto 40px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.progress-bar {
+flex: 1;
+height: 6px;
+background: rgba(255,255,255,0.1);
+border-radius: 3px;
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–blue-bright), var(–blue-pale));
+border-radius: 3px;
+transition: width 0.5s ease;
+box-shadow: 0 0 10px var(–blue-bright);
+}
+.progress-text {
+font-size: 0.9rem;
+color: var(–blue-pale);
+white-space: nowrap;
+}
+
+.question-card {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(77,159,255,0.25);
+border-radius: 24px;
+padding: 40px;
+max-width: 700px;
+margin: 0 auto 30px;
+backdrop-filter: blur(10px);
+position: relative;
+overflow: hidden;
+animation: slideIn 0.5s ease;
+}
+@keyframes slideIn {
+from { opacity: 0; transform: translateX(40px); }
+to { opacity: 1; transform: translateX(0); }
+}
+.question-card::after {
+content: ‘’;
+position: absolute;
+top: 0; left: 0;
+width: 4px; height: 100%;
+background: linear-gradient(to bottom, var(–blue-bright), var(–blue-pale));
+border-radius: 4px 0 0 4px;
+}
+
+.q-number {
+font-size: 0.75rem;
+color: var(–blue-bright);
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+.q-text {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+color: #ffffff; font-weight:500;
+margin-bottom: 30px;
+line-height: 1.6;
+}
+.q-emoji {
+font-size: 2rem;
+margin-bottom: 10px;
+display: block;
+animation: bounce-emoji 2s ease-in-out infinite;
+}
+@keyframes bounce-emoji {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+
+.options-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+}
+@media (max-width: 500px) { .options-grid { grid-template-columns: 1fr; } }
+
+.option-btn {
+padding: 16px 20px;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(77,159,255,0.25);
+border-radius: 14px;
+color: #ffffff;
+font-family: ‘Quicksand’, sans-serif;
+font-size: 0.95rem;
+cursor: pointer;
+transition: all 0.25s;
+text-align: left;
+position: relative;
+overflow: hidden;
+}
+.option-btn::before {
+content: ‘’;
+position: absolute;
+top: 50%; left: 50%;
+width: 0; height: 0;
+background: radial-gradient(circle, rgba(30,111,255,0.4), transparent);
+border-radius: 50%;
+transform: translate(-50%, -50%);
+transition: width 0.5s, height 0.5s;
+}
+.option-btn:hover::before { width: 300px; height: 300px; }
+.option-btn:hover {
+border-color: var(–blue-bright);
+background: rgba(30,111,255,0.12);
+transform: translateX(6px);
+box-shadow: 0 4px 20px rgba(30,111,255,0.2);
+}
+.option-btn.selected {
+background: rgba(30,111,255,0.25);
+border-color: var(–blue-bright);
+box-shadow: 0 0 20px rgba(30,111,255,0.4);
+}
+.option-btn.correct {
+background: rgba(0,200,100,0.2);
+border-color: #00c864;
+box-shadow: 0 0 20px rgba(0,200,100,0.3);
+}
+.option-btn.wrong {
+background: rgba(255,80,80,0.2);
+border-color: #ff5050;
+}
+.option-letter {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 26px; height: 26px;
+background: rgba(30,111,255,0.2);
+border-radius: 50%;
+font-size: 0.75rem;
+font-weight: 700;
+margin-right: 10px;
+color: var(–blue-pale);
+}
+
+.quiz-nav {
+max-width: 700px;
+margin: 0 auto;
+display: flex;
+justify-content: flex-end;
+gap: 14px;
+}
+.btn-secondary {
+background: transparent;
+border: 2px solid rgba(77,159,255,0.4);
+color: var(–blue-pale);
+}
+.btn-secondary:hover {
+background: rgba(77,159,255,0.1);
+border-color: var(–blue-light);
+box-shadow: 0 0 20px rgba(77,159,255,0.2);
+}
+
+/* Score popup */
+.score-popup {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.7);
+z-index: 100;
+align-items: center;
+justify-content: center;
+backdrop-filter: blur(6px);
+}
+.score-popup.show { display: flex; }
+.score-box {
+background: linear-gradient(135deg, #1b4f8a, #2563a8);
+border: 2px solid rgba(77,159,255,0.5);
+border-radius: 28px;
+padding: 50px 40px;
+text-align: center;
+max-width: 420px;
+animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+box-shadow: 0 0 80px rgba(30,111,255,0.4);
+}
+@keyframes popIn {
+from { transform: scale(0.5); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+.score-emoji { font-size: 4rem; margin-bottom: 16px; }
+.score-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 3.5rem;
+background: linear-gradient(135deg, var(–gold), var(–blue-pale));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* ========== PAGE 3 - BIRTHDAY GREETING ========== */
+#page3 {
+background: transparent;
+text-align: center;
+padding: 80px 20px;
+}
+
+.bday-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.5rem, 7vw, 6rem);
+background: linear-gradient(135deg, var(–gold), #fff8dc, var(–gold));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+animation: gold-shimmer 2s linear infinite;
+background-size: 200%;
+margin-bottom: 10px;
+}
+@keyframes gold-shimmer {
+0% { background-position: 0% 50%; }
+100% { background-position: 200% 50%; }
+}
+
+.confetti-line {
+font-size: 1.8rem;
+letter-spacing: 8px;
+margin-bottom: 40px;
+animation: wave 2s ease-in-out infinite;
+}
+@keyframes wave {
+0%, 100% { transform: rotate(-3deg); }
+50% { transform: rotate(3deg); }
+}
+
+.love-cards {
+display: flex;
+flex-direction: column;
+gap: 20px;
+max-width: 680px;
+margin: 40px auto;
+width: 100%;
+}
+.love-card {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(77,159,255,0.25);
+border-radius: 20px;
+padding: 30px 24px;
+text-align: left;
+position: relative;
+overflow: hidden;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+cursor: default;
+}
+.love-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+background: linear-gradient(135deg, rgba(30,111,255,0.08), transparent);
+opacity: 0;
+transition: opacity 0.3s;
+}
+.love-card:hover::before { opacity: 1; }
+.love-card:hover {
+transform: translateY(-10px) scale(1.02);
+border-color: rgba(77,159,255,0.6);
+box-shadow: 0 20px 60px rgba(30,111,255,0.25), 0 0 30px rgba(30,111,255,0.1);
+}
+.love-card-icon {
+font-size: 2.5rem;
+margin-bottom: 16px;
+display: block;
+animation: icon-float 3s ease-in-out infinite;
+}
+@keyframes icon-float {
+0%, 100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-6px) rotate(5deg); }
+}
+.love-card h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.2rem;
+color: #ffffff;
+margin-bottom: 12px;
+text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.love-card p {
+font-size: 0.95rem;
+line-height: 1.8;
+color: #ffffff;
+text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+/* FILL IN your messages above - placeholders shown */
+
+.big-wish {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.3rem, 3vw, 2rem);
+color: var(–gold);
+max-width: 700px;
+margin: 40px auto 50px;
+line-height: 1.8;
+animation: glow-text 3s ease-in-out infinite alternate;
+}
+
+/* Floating balloons */
+.balloon {
+position: fixed;
+font-size: 2.5rem;
+animation: balloon-rise var(–dur, 8s) ease-in infinite;
+opacity: 0;
+z-index: 0;
+}
+@keyframes balloon-rise {
+0% { transform: translateY(110vh) rotate(0deg); opacity: 0.9; }
+100% { transform: translateY(-120px) rotate(15deg); opacity: 0; }
+}
+
+/* ========== PAGE 4 - MEMORIES ========== */
+#page4 {
+background: transparent;
+padding: 80px 20px;
+min-height: 100vh;
+}
+
+.memories-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 5vw, 4rem);
+text-align: center;
+background: linear-gradient(135deg, #ffffff, #a8d4ff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 10px;
+}
+.memories-subtitle {
+font-family: ‘Dancing Script’, cursive;
+font-size: 1.3rem;
+color: #ffffff;
+text-align: center;
+margin-bottom: 60px;
+}
+
+.photos-grid {
+display: flex;
+flex-direction: column;
+gap: 28px;
+max-width: 100%;
+margin: 0 auto 60px;
+width: 100%;
+}
+.photo-card {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(77,159,255,0.25);
+border-radius: 20px;
+overflow: hidden;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+position: relative;
+cursor: pointer;
+}
+.photo-card:hover {
+transform: translateY(-12px) scale(1.02);
+border-color: rgba(77,159,255,0.7);
+box-shadow: 0 24px 70px rgba(30,111,255,0.3), 0 0 40px rgba(30,111,255,0.15);
+}
+.photo-placeholder {
+width: 100%;
+ aspect-ratio: 9 / 16;
+background: linear-gradient(135deg, rgba(26,58,107,0.8), rgba(30,111,255,0.2));
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+border-bottom: 1px solid rgba(77,159,255,0.2);
+font-size: 3.5rem;
+position: relative;
+overflow: hidden;
+}
+.photo-placeholder::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+animation: shine 3s ease-in-out infinite;
+}
+@keyframes shine {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+/* For real photos: replace .photo-placeholder with <img> tag */
+.photo-placeholder img {
+width: 100%; height: 100%;
+object-fit: cover;
+display: block;
+}
+.upload-hint {
+font-size: 0.7rem;
+color: rgba(168,212,255,0.5);
+margin-top: 8px;
+letter-spacing: 1px;
+}
+.photo-info {
+padding: 20px;
+background: rgba(0,0,0,0.15);
+border-radius: 0 0 20px 20px;
+}
+.photo-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.1rem;
+color: #ffffff;
+margin-bottom: 8px;
+text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.photo-quote {
+font-family: ‘Playfair Display’, serif;
+font-size: 1rem;
+color: #ffffff;
+line-height: 1.6;
+font-style: italic;
+}
+.photo-quote::before { content: ‘”’; color: var(–gold); font-size: 1.5rem; line-height: 0; vertical-align: -8px; margin-right: 4px; }
+.photo-quote::after { content: ‘”’; color: var(–gold); font-size: 1.5rem; line-height: 0; vertical-align: -8px; margin-left: 4px; }
+
+/* Final message */
+.final-message {
+max-width: 700px;
+margin: 0 auto;
+text-align: center;
+padding: 50px 40px;
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(77,159,255,0.3);
+border-radius: 28px;
+position: relative;
+overflow: hidden;
+}
+.final-message::before {
+content: ‘∞’;
+position: absolute;
+font-size: 20rem;
+opacity: 0.03;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+color: var(–blue-bright);
+}
+.final-message h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+background: linear-gradient(135deg, var(–gold), #fff8dc);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 20px;
+}
+.final-message p {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.3rem;
+line-height: 2;
+color: #ffffff;
+text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Sparkle particles */
+.sparkle {
+position: fixed;
+width: 6px; height: 6px;
+background: radial-gradient(circle, var(–gold), transparent);
+border-radius: 50%;
+pointer-events: none;
+animation: sparkle-fade 1s ease forwards;
+z-index: 9997;
+}
+@keyframes sparkle-fade {
+0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+100% { transform: translate(-50%, -50%) scale(3) translateY(-30px); opacity: 0; }
+}
+
+/* Page indicators */
+.page-dots {
+position: fixed;
+right: 24px; top: 50%;
+transform: translateY(-50%);
+display: flex; flex-direction: column;
+gap: 12px; z-index: 10;
+}
+.dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+background: rgba(77,159,255,0.3);
+border: 1px solid rgba(77,159,255,0.5);
+cursor: pointer;
+transition: all 0.3s;
+}
+.dot.active {
+background: var(–blue-bright);
+box-shadow: 0 0 10px var(–blue-bright);
+transform: scale(1.3);
+}
+
+.name-display {
+font-family: ‘Dancing Script’, cursive;
+font-size: 1.5rem;
+color: var(–gold);
+display: none;
+margin-bottom: 20px;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+.message-card, .question-card { padding: 24px 18px; }
+.love-cards { grid-template-columns: 1fr; }
+.page-dots { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Unlock burst effect -->
+
+<div class="unlock-burst" id="unlockBurst">
+  <div class="burst-ring" style="width:100px;height:100px;animation-delay:0s;animation-duration:0.9s"></div>
+  <div class="burst-ring" style="width:100px;height:100px;animation-delay:0.18s;animation-duration:0.9s"></div>
+  <div class="burst-ring" style="width:100px;height:100px;animation-delay:0.36s;animation-duration:0.9s"></div>
+</div>
+
+<!-- ========== LOCK SCREEN ========== -->
+
+<div id="lockScreen">
+  <div class="lock-icon-wrap">
+    <div class="lock-ring">
+      <span class="lock-emoji" id="lockEmoji">🔒</span>
+    </div>
+  </div>
+
+  <h1 class="lock-title">Secret Access Only</h1>
+  <p class="lock-sub">Enter the 4-digit PIN to open this special place...</p>
+
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot" id="d0"></div>
+    <div class="pin-dot" id="d1"></div>
+    <div class="pin-dot" id="d2"></div>
+    <div class="pin-dot" id="d3"></div>
+  </div>
+
+  <div class="keypad">
+    <button class="key" onclick="keyPress('1')">1<sub></sub></button>
+    <button class="key" onclick="keyPress('2')">2<sub>ABC</sub></button>
+    <button class="key" onclick="keyPress('3')">3<sub>DEF</sub></button>
+    <button class="key" onclick="keyPress('4')">4<sub>GHI</sub></button>
+    <button class="key" onclick="keyPress('5')">5<sub>JKL</sub></button>
+    <button class="key" onclick="keyPress('6')">6<sub>MNO</sub></button>
+    <button class="key" onclick="keyPress('7')">7<sub>PQRS</sub></button>
+    <button class="key" onclick="keyPress('8')">8<sub>TUV</sub></button>
+    <button class="key" onclick="keyPress('9')">9<sub>WXYZ</sub></button>
+    <button class="key key-empty"></button>
+    <button class="key" onclick="keyPress('0')">0</button>
+    <button class="key key-del" onclick="keyDel()">⌫</button>
+  </div>
+
+  <div class="lock-error-msg" id="lockError"></div>
+  <p class="lock-hint">🔐 Only the right person knows the code...</p>
+</div>
+
+<!-- Custom cursor -->
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Stars -->
+
+<div class="stars" id="stars"></div>
+
+<!-- Page indicators -->
+
+<div class="page-dots">
+  <div class="dot active" onclick="goToPage(1)"></div>
+  <div class="dot" onclick="goToPage(2)"></div>
+  <div class="dot" onclick="goToPage(3)"></div>
+  <div class="dot" onclick="goToPage(4)"></div>
+</div>
+
+<!-- ========== PAGE 1 ========== -->
+
+<div class="page active" id="page1">
+  <div class="floating-hearts" id="hearts"></div>
+
+  <div class="greeting-badge">✦ Made With Love, Just For You ✦</div>
+
+  <h1 class="main-title">Hey, My Love 💙</h1>
+  <p class="subtitle">My heart has been waiting to say this to you... 💙</p>
+
+  <div class="message-card">
+    
+        <p>
+      You know, in this big, chaotic world full of billions of people,
+      somehow I found <span class="highlight">you</span> — and that feels like the luckiest thing
+      that ever happened to me. 🌊
+      <br><br>
+      You're not just a Husband. You're the person who makes ordinary days feel
+      like an adventure, who turns silence into comfort, and who somehow always
+      knows exactly what to say. <span class="highlight">You are irreplaceable.</span>
+      <br><br>
+      Every memory we've made together is a treasure I keep close to my heart.
+      Thank you for being <span class="highlight">exactly who you are</span> — because the world is
+      so much brighter with you in it. ✨
+    </p>
+    <p>
+      In a world of billions of souls, the universe chose to bring
+      <span class="highlight">you</span> into my life — and nothing has ever made more sense to me.
+      You are not just someone I know. You are the person my heart
+      recognises as <span class="highlight">home</span>. 🌊
+      <br><br>
+      You are my calm in every storm, my laughter in every quiet moment,
+      my strength when I have none left. You are the reason I believe
+      that some people are simply <span class="highlight">meant to find each other</span>.
+      <br><br>
+      Before we go further into this little world I made for you —
+      I want you to know that <span class="highlight">you are my everything</span>.
+      My lifeline. My love. My forever. ✨
+    </p>
+  </div>
+
+  <div class="divider"><span>✦</span></div>
+
+  <div class="name-section">
+    <label>Evaru andi meru Edhi chudadaniki 🌙</label>
+    <div class="name-input-wrapper">
+      <input type="text" class="name-input" id="nameInput" placeholder="Type your name here..." maxlength="30">
+    </div>
+    <button class="btn" onclick="checkName()">To see all my Love..Enter to this world ✨</button>
+    <div class="error-msg" id="nameError"></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 2 - QUIZ ========== -->
+
+<div class="page" id="page2">
+  <div class="quiz-header">
+    <div class="name-display" id="quizNameDisplay"></div>
+    <h2 class="quiz-title">The Love Quiz 🌟</h2>
+    <p class="quiz-subtitle">Let's walk through our beautiful story together... 💙</p>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-text" id="progressText">0 / 5</span>
+  </div>
+
+  <div class="question-card" id="questionCard">
+    <span class="q-emoji" id="qEmoji"></span>
+    <div class="q-number" id="qNumber"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+  </div>
+
+  <div class="quiz-nav">
+    <button class="btn btn-secondary" onclick="prevQuestion()" id="prevBtn" style="display:none">← Back</button>
+    <button class="btn" onclick="nextQuestion()" id="nextBtn">Next →</button>
+  </div>
+
+  <!-- Score Popup -->
+
+  <div class="score-popup" id="scorePopup">
+    <div class="score-box">
+      <div class="score-emoji" id="scoreEmoji">🎉</div>
+      <div class="score-num" id="scoreNum">5/5</div>
+      <p style="color:var(--blue-pale); margin: 16px 0; font-size:1.1rem" id="scoreMsg"></p>
+      <button class="btn" onclick="goToPage(3)" style="margin-top:10px">Suprise kavala Babu! 🎁</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE 3 - BIRTHDAY ========== -->
+
+<div class="page" id="page3">
+  <div id="balloons"></div>
+
+  <h1 class="bday-title">Happy Birthday Kanna! 🎂</h1>
+  <div class="confetti-line">🎉 🎈 🎊 🎁 🎉 🎈 🎊</div>
+
+  <p class="name-display" id="bdayNameDisplay" style="display:block; margin-bottom:30px; font-size:2rem;"></p>
+
+  <div class="love-cards">
+
+```
+<div class="love-card">
+  <span class="love-card-icon">💫</span>
+  <h3>You are my sunshine</h3>
+  <p>
+   On this beautiful day you came into this world, I just want you to know —
+    you are the sunshine that brightens every single day for me. Thank you for existing. 
+  </p>
+</div>
+
+<div class="love-card">
+  <span class="love-card-icon">🌊</span>
+  <h3>Through Every Storm</h3>
+  <p>
+    You have stood by me through the best and hardest moments. Your loyalty and love
+    are something I will treasure every day of my life. I am so lucky it's you.<br>
+    In you, I found something rare — a love that feels like coming home.
+    You are my partner in everything. In laughter, in silence, in dreams,
+    in the ordinary afternoons that become extraordinary just because
+    you are there. I choose you. Every single day, I choose you. 🌊
+  </p>
+</div>
+
+<div class="love-card">
+  <span class="love-card-icon">🌙</span>
+  <h3>My Favourite Kind of Magic</h3>
+  <p>
+    The way you laugh, the way you care, the way you make everything feel safe —
+    that's a kind of magic I never want to live without.<br>
+    No matter where life takes you — no matter how dark the night gets,
+    how heavy the weight feels, how lost the road seems — I will be there.
+    In every problem, in every fall, in every moment you feel like giving up,
+    look beside you. I am there. I am not going anywhere. Not now. Not ever.
+    I promise you that with everything I am. 🌙
+  </p>
+</div>
+
+<div class="love-card">
+  <span class="love-card-icon">🔥</span>
+  <h3>Your Forever Motivation</h3>
+  <p>
+    When the world doubts you, I will be the voice that believes in you loudest.
+    When you fall, I will not just help you up — I will stand beside you until
+    you remember how strong you are. You were never meant to go through this life
+    alone, and as long as I breathe, you never will. I am your biggest believer. 🔥
+  </p>
+</div>
+
+<div class="love-card">
+  <span class="love-card-icon">✨</span>
+  <h3>No Matter What. No Matter Where.</h3>
+  <p>
+    Distance cannot change it. Time cannot erase it. Circumstances cannot break it.
+    My love for you is not conditional — it does not come with terms or limits.
+    No matter what happens, no matter where we are in this world, I will stand
+    for you. I will fight for you. I will always, always show up for you. ✨<br>
+    <span class="highlight">You are Enough</span><br>
+    In a world that often asks you to be more, I want you to know — you are
+    already more than enough. Just as you are, you are someone truly extraordinary.
+  </p>
+</div>
+
+<div class="love-card">
+  <span class="love-card-icon">🎂</span>
+  <h3>Happy Birthday, My Everything</h3>
+  <p>
+    
+    Every year that passes, I get to see more of the amazing person you're becoming.
+    And every year, I fall a little more in love with who you are.! On your birthday, I don't just wish you happiness  I wish you the kind of peace that lives deep
+    in your bones. You deserve every beautiful thing. Happy Birthday, my love. 🎂
+  </p>
+</div>
+```
+
+  </div>
+
+  <p class="big-wish" id="bigWish">
+    The beautiful smile on your face can take of all my stress!
+    May this birthday remind you how deeply, completely, and unconditionally you are loved.
+    You are my forever — my downfall catcher, my joy, my home.
+    I love you beyond every word ever written. Here's to you, my love — today, tomorrow, always. 💙
+  </p>
+
+<button class="btn" onclick="goToPage(4)">Epudu veldama mana prapancham lo ki?? 📸</button>
+
+</div>
+
+<!-- ========== PAGE 4 - MEMORIES ========== -->
+
+<div class="page" id="page4">
+  <h2 class="memories-title">Our Life 📸</h2>
+  <p class="memories-subtitle">Every picture tells a story of us...</p>
+
+  <div class="photos-grid">
+
+```
+<!-- PHOTO 1 -->
+<div class="photo-card">
+  <div class="photo-placeholder">
+    <!-- 
+      TO ADD YOUR PHOTO:
+      Replace the emoji div below with:
+      <img src="your-photo-1.jpg" alt="Memory 1">
+    -->
+    📸
+    <div class="upload-hint"><img src="image3.jpg.jpeg" alt="Description if image"></div>
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">The Day we got our first picture</div>
+    <div class="photo-quote">"This is where my favorite story began.”</div>
+  </div>
+</div>
+
+<!-- PHOTO 2 -->
+<div class="photo-card">
+  <div class="photo-placeholder">
+    🌊
+    <div class="upload-hint"><img src="image2.jpg.jpeg" alt="Description if image"></div>
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">Our Hearts Became One</div>
+    <div class="photo-quote">"Somewhere between that smile and that silence, our hearts became one.”</div>
+  </div>
+</div>
+
+<!-- PHOTO 3 -->
+<div class="photo-card">
+  <div class="photo-placeholder">
+    🌙
+    <div class="upload-hint"><img src="image1.jpg.jpeg" alt="Description of image"></div>
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">Feeling of safe</div>
+    <div class="photo-quote">“I miss the way everything felt right with you.Especially the peace I found on your shoulder.”</div>
+  </div>
+</div>
+
+<!-- PHOTO 4 -->
+<div class="photo-card">
+  <div class="photo-placeholder">
+    💫
+    <div class="upload-hint"><img src="image4.jpg.jpeg" alt="Description of image"></div>
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">“Eyes Full of You”</div>
+    <div class="photo-quote">“All I need is you—when you’re with me, the rest of the world doesn’t matter.” mana pradhya ki fast ga echesai</div>
+  </div>
+</div>
+
+<!-- PHOTO 5 -->
+<div class="photo-card">
+  <div class="photo-placeholder">
+    🎉
+    <div class="upload-hint"><img src="image5.jpg.jpeg" alt="Description of image"></div>
+  </div>
+  <div class="photo-info">
+    <div class="photo-title">“A Moment That Felt Like Forever"</div>
+    <div class="photo-quote">“You mean everything to me. I don’t want anything else, not even the world. In you, I feel my father’s warmth… all I need is for you to truly understand me.”</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <div class="final-message">
+    <h2>Forever & Always, My Love 💙</h2>
+    <p id="finalMsg">
+      “No matter how many problems come, please don’t ever leave me… because I truly can’t live without you.
+       I’ve gotten so addicted to you. I’m really sorry for the fights and for not understanding you sometimes…
+       but somewhere, please try to understand me too. Love you.”
+      These moments, these memories, every photograph, every laugh, every quiet second
+      we have shared — they are the most precious things I own. And I will carry them
+      with me forever. You are not just a chapter of my life. You are the whole story.
+      My lifeline. My partner. My love. My everything. I will always be there —
+      in every storm, in every silence, in every single moment you need me.
+      I love you. More than yesterday. Less than tomorrow. Always. 💙🌟
+    </p><br>
+
+    I hope you like This ThankYou for your patience till the end navvukundi chalu inka vachi naku review letter rayu Bava!
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ✏️ QUIZ QUESTIONS — Edit these 5 questions & options!
+// Set the correctIndex (0=A, 1=B, 2=C, 3=D)
+// ============================================================
+const questions = [
+  {
+    emoji: "🎯",
+    text: "When we meet first Personally?",
+    options: ["july15,2023", "june 14,2024", "june 15 ,2023", "july 14,2024"],
+    correctIndex: 0 // Change to correct answer index
+  },
+  {
+    emoji: "💙",
+    text: "Let’s go on a date… where do you take me?",
+    options: [" city Lights🌆", "Beach(walk&talk)🌊", "🌄 Mountains", "Nothing 😤"],
+    correctIndex: 1
+  },
+  {
+    emoji: "🌟",
+    text: "We had a small fight… what will you do?",
+    options: ["Beat Me", "Ignore me 😤", "Hug me 🤗", "Say sorry 😇"],
+    correctIndex: 2
+  },
+  {
+    emoji: "🎈",
+    text: "How did we meet?",
+    options: ["By destiny 💖", "By fate ✨", "By chance 💫", "By mistake 😤"],
+    correctIndex: 0
+  },
+  {
+    emoji: "🌙",
+    text: "Choose one…??",
+    options: ["💖 Love", "🌊 Memories", "Time pass 😤", "✨ Future"],
+    correctIndex: 3
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentQuestion = 0;
+let selectedAnswers = new Array(questions.length).fill(-1);
+let userName = "";
+let currentPage = 1;
+
+// ============================================================
+// STARS
+// ============================================================
+function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --dur:${2 + Math.random()*4}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+// ============================================================
+// HEARTS (Page 1)
+// ============================================================
+function createHearts() {
+  const container = document.getElementById('hearts');
+  const emojis = ['💙','✨','⭐','💫','🌟','💎','🔵'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.cssText = `left:${Math.random()*100}%; --dur:${5+Math.random()*6}s; animation-delay:0s;`;
+    container.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+  }, 800);
+}
+
+// ============================================================
+// BALLOONS (Page 3)
+// ============================================================
+function createBalloons() {
+  const container = document.getElementById('balloons');
+  const emojis = ['🎈','🎉','🎊','🎁','🥳','✨','💙'];
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    b.style.cssText = `left:${Math.random()*100}%; --dur:${7+Math.random()*6}s; animation-delay:${Math.random()*8}s;`;
+    container.appendChild(b);
+  }
+}
+
+// ============================================================
+// CURSOR
+// ============================================================
+let mouseX = 0, mouseY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  document.getElementById('cursor').style.left = mouseX + 'px';
+  document.getElementById('cursor').style.top = mouseY + 'px';
+  setTimeout(() => {
+    document.getElementById('cursorTrail').style.left = mouseX + 'px';
+    document.getElementById('cursorTrail').style.top = mouseY + 'px';
+  }, 80);
+});
+document.addEventListener('click', (e) => {
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.transform = `translate(${(Math.random()-0.5)*60}px, ${(Math.random()-0.5)*60}px)`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+});
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+function goToPage(n) {
+  document.getElementById(`page${currentPage}`).classList.remove('active');
+  document.getElementById(`page${n}`).classList.add('active');
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===n-1));
+  currentPage = n;
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (n === 3) createBalloons();
+}
+
+// ============================================================
+// PAGE 1 - Name check
+// ============================================================
+function checkName() {
+  const val = document.getElementById('nameInput').value.trim();
+  const err = document.getElementById('nameError');
+  if (!val) {
+    err.textContent = "Please enter your name to continue 💙";
+    document.getElementById('nameInput').style.borderColor = '#ff6b8a';
+    return;
+  }
+  err.textContent = "";
+  userName = val;
+  document.getElementById('quizNameDisplay').textContent = `Welcome, ${userName}! 💙`;
+  document.getElementById('quizNameDisplay').style.display = 'block';
+  document.getElementById('bdayNameDisplay').textContent = `Happy Birthday, ${userName}! 🎂`;
+  document.getElementById('bigWish').innerHTML = `
+    May your birthday be as beautiful as the smile you put on my face every single day, ${userName}.
+    I love you more than words can hold. Here's to you — today, tomorrow, always. 💙
+  `;
+  document.getElementById('finalMsg').innerHTML = `
+    These moments, these memories, these laughs — they live in my heart forever, ${userName}.
+    Thank you for being my person. No matter where the future takes us, I am beyond grateful for you.
+    Happy Birthday, love. 🌟
+  `;
+  goToPage(2);
+  renderQuestion();
+}
+
+document.getElementById('nameInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkName();
+});
+
+// ============================================================
+// PAGE 2 - QUIZ
+// ============================================================
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qNumber').textContent = `Question ${currentQuestion+1} of ${questions.length}`;
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('progressFill').style.width = `${((currentQuestion)/questions.length)*100}%`;
+  document.getElementById('progressText').textContent = `${currentQuestion} / ${questions.length}`;
+
+  const letters = ['A','B','C','D'];
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (selectedAnswers[currentQuestion] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.onclick = () => selectOption(i);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('prevBtn').style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+  document.getElementById('nextBtn').textContent = currentQuestion === questions.length-1 ? 'Submit Answers 🎉' : 'Next →';
+
+  // Animate
+  document.getElementById('questionCard').style.animation = 'none';
+  setTimeout(() => document.getElementById('questionCard').style.animation = 'slideIn 0.5s ease', 10);
+}
+
+function selectOption(i) {
+  selectedAnswers[currentQuestion] = i;
+  document.querySelectorAll('.option-btn').forEach((b,idx) => {
+    b.classList.toggle('selected', idx === i);
+  });
+}
+
+function nextQuestion() {
+  if (selectedAnswers[currentQuestion] === -1) {
+    document.getElementById('questionCard').style.animation = 'none';
+    document.getElementById('questionCard').style.boxShadow = '0 0 30px rgba(255,80,80,0.4)';
+    setTimeout(() => document.getElementById('questionCard').style.boxShadow = '', 600);
+    return;
+  }
+  if (currentQuestion < questions.length-1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showScore();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function showScore() {
+  let score = 0;
+  selectedAnswers.forEach((ans, i) => { if (ans === questions[i].correctIndex) score++; });
+
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressText').textContent = `${questions.length} / ${questions.length}`;
+
+  const popup = document.getElementById('scorePopup');
+  const msgs = [
+    ['😅', "No matter what you choose… as long as it’s with you, it’s perfect ❤️💙"],
+    ['😊', "Every version of our story leads to us… and I’d choose you every time 💙"],
+    ['🌟', "Great job! To me, you are all of this and more 💙"],
+    ['🎉', "Perfect score! because your soul already knows mine. 💫 — I love you! 💙"]
+  ];
+  const idx = score <= 1 ? 0 : score <= 2 ? 1 : score <= 4 ? 2 : 3;
+  document.getElementById('scoreEmoji').textContent = msgs[idx][0];
+  document.getElementById('scoreNum').textContent = `${score} / ${questions.length}`;
+  document.getElementById('scoreMsg').textContent = msgs[idx][1];
+  popup.classList.add('show');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+createStars();
+createHearts();
+
+// ============================================================
+// 🔐 LOCK SCREEN — Change the PIN below (must be 4 digits)
+// ============================================================
+const SECRET_PIN = "8339"; // ✏️ CHANGE THIS TO YOUR SECRET PIN
+
+let pinInput = "";
+
+function keyPress(digit) {
+  if (pinInput.length >= 4) return;
+  pinInput += digit;
+  updateDots();
+  if (pinInput.length === 4) {
+    setTimeout(checkPin, 150);
+  }
+}
+
+function keyDel() {
+  if (pinInput.length === 0) return;
+  pinInput = pinInput.slice(0, -1);
+  updateDots();
+  clearError();
+}
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById('d' + i);
+    d.className = 'pin-dot' + (i < pinInput.length ? ' filled' : '');
+  }
+}
+
+function checkPin() {
+  if (pinInput === SECRET_PIN) {
+    // Correct!
+    document.getElementById('lockEmoji').textContent = '🔓';
+    // Burst effect
+    const burst = document.getElementById('unlockBurst');
+    burst.style.display = 'block';
+    // Sparkles
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = (30 + Math.random() * 40) + 'vw';
+        s.style.top = (30 + Math.random() * 40) + 'vh';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1000);
+      }, i * 60);
+    }
+    setTimeout(() => {
+      document.getElementById('lockScreen').classList.add('unlock-anim');
+      setTimeout(() => {
+        document.getElementById('lockScreen').style.display = 'none';
+        burst.style.display = 'none';
+      }, 800);
+    }, 500);
+  } else {
+    // Wrong
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('d' + i).className = 'pin-dot error';
+    }
+    document.getElementById('lockError').textContent = '❌ Wrong PIN. Try again!';
+    setTimeout(() => {
+      pinInput = "";
+      updateDots();
+      clearError();
+    }, 900);
+  }
+}
+
+function clearError() {
+  document.getElementById('lockError').textContent = '';
+}
+
+// Keyboard support for PIN
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lockScreen').style.display === 'none') return;
+  if (e.key >= '0' && e.key <= '9') keyPress(e.key);
+  if (e.key === 'Backspace') keyDel();
+});
+</script>
+
+</body>
+</html>
